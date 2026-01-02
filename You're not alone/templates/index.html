@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>You're Not Alone</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>You're Not Alone</h1>
+    <p class="subtitle">A quiet place to leave kind words for 2026.</p>
+</header>
+
+<section class="hero">
+    <div class="left">
+        <h2>Send a message</h2>
+        <form method="POST">
+            <textarea name="message" placeholder="Write something gentle..." required></textarea>
+
+            <div class="controls">
+                <label>Text color</label>
+                <input type="color" name="color" value="#222222">
+            </div>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+
+    <div class="right">
+        <h2>Messages from others</h2>
+        <div class="messages">
+            {% for msg in messages %}
+                <p style="color: {{ msg.color }};">{{ msg.text }}</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 You're Not Alone — anonymous & safe</p>
+</footer>
+
+</body>
+</html>
